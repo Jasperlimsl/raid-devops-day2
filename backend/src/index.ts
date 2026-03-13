@@ -17,7 +17,7 @@ const mockDatabase = [
 
 // Transform user data: split name into first and last name
 export const transformUserData = (user: typeof mockDatabase[0]) => {
-  const [firstName, lastName] = user.name.split('-');
+  const [firstName, lastName] = user.name.split(' ');
   return {
     id: user.id,
     first_name: firstName,
@@ -39,6 +39,7 @@ const getUsersFromDatabase = () => {
 app.get('/api/users', (req, res) => {
   const users = getUsersFromDatabase();
   const transformedUsers = users.map(transformUserData);
+  console.log('Transformed user data:', transformedUsers);
   res.json(transformedUsers);
 });
 
